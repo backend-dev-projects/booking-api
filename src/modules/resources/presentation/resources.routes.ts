@@ -5,7 +5,6 @@ import { listResourcesRequestSchema } from "./schemas/list-resources.schema.js";
 import { createResourcesRequestSchema } from "./schemas/create-resource.schema.js";
 import { updateResourceRequestSchema } from "./schemas/update-resource.schema.js";
 import { deleteResourceRequestSchema } from "./schemas/delete-resource.schema.js";
-import { loadResource } from "./middlewares/load-resource.middleware.js";
 
 export function registerPrivateResourcerRouter(
   controller: ResourcesController,
@@ -27,14 +26,12 @@ export function registerPrivateResourcerRouter(
   router.patch(
     "/resources/:resource_id",
     validateRequest(updateResourceRequestSchema),
-    loadResource,
     controller.updateResource,
   );
 
   router.delete(
     "/resources/:resource_id",
     validateRequest(deleteResourceRequestSchema),
-    loadResource,
     controller.deleteResource,
   );
 

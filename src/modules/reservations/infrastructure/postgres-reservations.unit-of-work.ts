@@ -1,5 +1,5 @@
 import type { Database } from "../../../db/db-client.js";
-import { PostgresResourceRepository } from "../../resources/infrastructure/postgres-resources.repository.js";
+import { PostgresResourceRepository } from "../../resources/infrastructure/adapters/postgres-resources.repository.js";
 import type {
   ReservationTransaction,
   ReservationUnitOfWork,
