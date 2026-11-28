@@ -1,12 +1,12 @@
 import type { AuthRepositoryPort } from "./ports/auth-repository.port.js";
-import type { PasswordVerifierPort } from "./ports/password-verifier.port.js";
 import { ApplicationError } from "../../../shared/application/errors/application-error.js";
 import type { AuthenticatedUser } from "../domain/authenticated-user.model.js";
+import type { PasswordHashingPort } from "../../../shared/application/ports/password-hashing.port.js";
 
 export class AuthService {
   constructor(
     private readonly authRepository: AuthRepositoryPort,
-    private readonly passwordVerifier: PasswordVerifierPort,
+    private readonly passwordHashing: PasswordHashingPort,
   ) {}
 
   async login(email: string, password: string): Promise<AuthenticatedUser> {
@@ -15,7 +15,7 @@ export class AuthService {
     if (!user)
       throw new ApplicationError(401, "Invalid email or password.", ["email"]);
 
-    const passwordMatches = await this.passwordVerifier.verify(
+    const passwordMatches = await this.passwordHashing.verify(
       user.password_hash,
       password,
     );

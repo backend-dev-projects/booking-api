@@ -10,7 +10,7 @@ export function validateRequest<T>(schema: ZodType<T>): RequestHandler {
     });
 
     if (!result.success) {
-      res.status(400).json({ issues: result.error.issues });
+      next(result.error);
       return;
     }
 

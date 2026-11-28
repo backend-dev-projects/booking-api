@@ -1,7 +1,7 @@
 import type { ErrorRequestHandler } from "express";
 import { ZodError } from "zod";
-import { ApplicationError } from "../errors/application-error.js";
 import type { ErrorResponse } from "../errors/response-error.js";
+import { BaseError } from "../../errors/base-error.js";
 
 export const errorHandler: ErrorRequestHandler = (
   error: unknown,
@@ -30,9 +30,9 @@ export const errorHandler: ErrorRequestHandler = (
   }
 
   // Application errors
-  if (error instanceof ApplicationError) {
+  if (error instanceof BaseError) {
     const response: ErrorResponse = {
-      status: error.status,
+      status: error.code,
       issues: [
         {
           message: error.message,

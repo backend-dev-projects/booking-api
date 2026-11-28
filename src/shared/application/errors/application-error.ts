@@ -1,10 +1,3 @@
-export class ApplicationError extends Error {
-  constructor(
-    public readonly status: number,
-    public readonly message: string,
-    public readonly path?: (string | number)[],
-  ) {
-    super(message);
-    this.name = "ApplicationError";
-  }
-}
+import { BaseError } from "../../errors/base-error.js";
+
+export class ApplicationError extends BaseError {}

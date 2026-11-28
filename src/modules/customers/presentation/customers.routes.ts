@@ -4,7 +4,6 @@ import { updateCustomerRequestSchema } from "./schemas/update-customer.schema.js
 import { validateRequest } from "../../../shared/presentation/middleware/validate-request.middleware.js";
 import { createResourcesRequestSchema } from "./schemas/create-customer.schema.js";
 import { deleteCustomerRequestSchema } from "./schemas/delete-customer.schema.js";
-import { requireAuthChanges } from "./middleware/auth-changes.middleware.js";
 
 export function registerPublicCustomerRouter(controller: CustomerController) {
   const router = Router();
@@ -26,14 +25,12 @@ export function registerPrivateCustomerRouter(controller: CustomerController) {
   router.patch(
     "/customers/:customer_id",
     validateRequest(updateCustomerRequestSchema),
-    requireAuthChanges,
     controller.updateCustomer,
   );
 
   router.delete(
     "/customers/:customer_id",
     validateRequest(deleteCustomerRequestSchema),
-    requireAuthChanges,
     controller.deleteCustomer,
   );
 

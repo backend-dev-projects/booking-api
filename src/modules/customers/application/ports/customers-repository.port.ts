@@ -7,11 +7,11 @@ export interface CustomerRepositoryPort {
     full_name: string,
     email: string,
     password_hash: string,
-  ): Promise<void>;
+  ): Promise<boolean>;
   update(
     customer_id: string,
     full_name?: string,
     password_hash?: string,
-  ): Promise<void>;
-  delete(customer_id: string): Promise<void>;
+  ): Promise<boolean>;
+  delete(customer_id: string): Promise<boolean>;
 }

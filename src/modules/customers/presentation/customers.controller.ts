@@ -1,6 +1,6 @@
 import type { Request, Response } from "express";
-import * as argon2 from "argon2";
 import { CustomerService } from "../application/customers.service.js";
+import type { AuthenticatedUser } from "../../authentication/domain/authenticated-user.model.js";
 
 export class CustomerController {
   constructor(private readonly customerService: CustomerService) {}
@@ -13,9 +13,8 @@ export class CustomerController {
 
   async createCustomer(_req: Request, res: Response): Promise<void> {
     const { full_name, email, password } = res.locals.input.body;
-    const password_hash = await argon2.hash(password);
 
-    await this.customerService.insert(full_name, email, password_hash);
+    await this.customerService.insert(full_name, email, password);
 
     res.status(201).end();
   }
@@ -24,12 +23,13 @@ export class CustomerController {
     _req.session;
     const { customer_id } = res.locals.input.params;
     const { full_name, password } = res.locals.input.body;
-    const password_hash =
-      password === undefined ? undefined : await argon2.hash(password);
 
-    await this.customerService.find(customer_id);
+    const actor: AuthenticatedUser = {
+      id: _req.session.user_id!,
+      role: _req.session.role!,
+    };
 
-    await this.customerService.update(customer_id, full_name, password_hash);
+    await this.customerService.update(actor, customer_id, full_name, password);
 
     res.status(204).end();
   }
@@ -37,9 +37,11 @@ export class CustomerController {
   async deleteCustomer(_req: Request, res: Response): Promise<void> {
     const { customer_id } = res.locals.input.params;
 
-    await this.customerService.find(customer_id);
-
-    await this.customerService.delete(customer_id);
+    const actor: AuthenticatedUser = {
+      id: _req.session.user_id!,
+      role: _req.session.role!,
+    };
+    await this.customerService.delete(actor, customer_id);
 
     res.status(204).end();
   }
